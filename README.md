@@ -138,3 +138,7 @@ python3 tests/live_browser.py --engine duckduckgo --action button --mobile
 Use `--engine` to select an engine, `--action button` to test a search button, and `--mobile` for a mobile-sized viewport with a desktop user agent. `PARTIAL` and `SKIP` indicate provider blocks or incomplete verification, not full passes. Exit code `1` indicates a test failure; `2` means no selected engine fully passed.
 
 Browser automation uses Playwright's Chromium with a disposable profile, not your existing Chrome profile. It does not replace manual testing, including optional Ollama and cover traffic.
+
+## License
+
+This project is licensed under the [Apache License 2.0](LICENSE).
