@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>Private search | Health Query Guardian</title>
+  <link rel="stylesheet" href="private-search.css">
+  <script src="detector.js" defer></script>
+  <script src="rewriter.js" defer></script>
+  <script src="private-search.js" defer></script>
+</head>
+<body>
+  <div class="page">
+    <header class="header">
+      <div class="brand-mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none"><path d="M12 2.75 19.25 5.5v5.7c0 4.6-2.85 8.1-7.25 10.05-4.4-1.95-7.25-5.45-7.25-10.05V5.5L12 2.75Z" stroke="currentColor" stroke-width="1.6"/><path d="m9 11.9 2 2 4-4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </div>
+      <div><p class="eyebrow">HEALTH QUERY GUARDIAN</p><p class="brand-name">A quieter place to search</p></div>
+      <span class="header-note"><span class="dot"></span> PRIVATE SEARCH</span>
+    </header>
+
+    <main>
+      <section class="intro" aria-labelledby="title">
+        <p class="eyebrow"><span class="dot"></span> A MOMENT FOR YOUR PRIVACY</p>
+        <h1 id="title">Your health is personal.<br><em>Your search can be, too.</em></h1>
+        <p>Start here, before a search engine sees what you type. Review a more general version, then decide what to share.</p>
+      </section>
+
+      <section class="workspace" aria-label="Prepare your search">
+        <div class="section-heading"><div><p class="eyebrow">01 / YOUR SEARCH</p><h2>What would you like to know?</h2></div><span class="local-badge">ON THIS DEVICE</span></div>
+        <label class="field-label" for="original-query">Original query</label>
+        <textarea id="original-query" rows="3" placeholder="Type your question here" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="input-hint"></textarea>
+        <p class="hint" id="input-hint">No search suggestions or provider requests while you type. Changing this query regenerates the rewrite.</p>
+
+        <div class="divider"></div>
+        <div class="section-heading"><div><p class="eyebrow">02 / REVIEW</p><h2>Make it less personal</h2></div><span class="editable-badge">EDITABLE</span></div>
+        <label class="field-label" for="safer-query">Suggested rewrite</label>
+        <textarea id="safer-query" rows="3" placeholder="Your suggested rewrite will appear here" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-describedby="rewrite-hint"></textarea>
+        <p class="hint" id="rewrite-hint">Rewriting is best-effort for every query, whether or not it is health-related. Check for names, locations, dates, and other identifying details.</p>
+
+        <div class="ollama-row">
+          <button id="ollama" class="text-button" type="button" disabled>Improve with local Ollama <span aria-hidden="true">&#8599;</span></button>
+          <p>Optional: sends the edited rewrite to Ollama on this device. Check Ollama's configuration for any forwarding.</p>
+        </div>
+
+        <div class="divider"></div>
+        <div class="section-heading"><div><p class="eyebrow">03 / SEARCH</p><h2>Choose where to go</h2></div></div>
+        <label class="field-label" for="provider">Search provider</label>
+        <select id="provider" aria-describedby="provider-hint">
+          <option value="">Select a provider</option>
+          <option value="google">Google</option>
+          <option value="bing">Bing</option>
+          <option value="duckduckgo">DuckDuckGo</option>
+          <option value="yahoo">Yahoo</option>
+          <option value="ecosia">Ecosia</option>
+          <option value="startpage">Startpage</option>
+          <option value="brave">Brave</option>
+        </select>
+        <p class="hint" id="provider-hint">Your chosen search opens in a new tab only when you search.</p>
+        <p id="settings-status" class="settings-status" role="status">Loading privacy settings...</p>
+        <div class="actions">
+          <button id="search-safer" class="primary" type="button" disabled>Search safer <span aria-hidden="true">&#8594;</span></button>
+          <button id="search-original" class="secondary" type="button">Search original</button>
+          <button id="cancel" class="cancel" type="button">Cancel &amp; clear</button>
+        </div>
+        <p id="feedback" class="feedback" role="status" aria-live="polite"></p>
+      </section>
+
+      <aside class="notice" aria-label="Privacy limitations">
+        <span class="notice-icon" aria-hidden="true">i</span>
+        <div><h2>A little context</h2><p>A rewrite is not anonymization and can miss sensitive details. Your search provider can still see the submitted query and your IP address; browser history and accounts may also identify you.</p></div>
+      </aside>
+    </main>
+    <footer><span class="dot"></span> Review before sharing. Nothing is saved by this page.</footer>
+  </div>
+</body>
+</html>

@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Health Query Guardian</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <main class="popup">
+    <header class="header">
+      <img class="brand-mark" src="icons/icon48.png" alt="" width="40" height="40">
+      <div class="brand-copy">
+        <p class="eyebrow">HEALTH QUERY GUARDIAN</p>
+        <h1>A little more privacy.</h1>
+      </div>
+      <span class="status-badge" id="enabled-status">Loading</span>
+    </header>
+
+    <section class="overview" aria-labelledby="overview-title">
+      <div class="overview-top"><span class="section-kicker">YOUR PRIVACY DASHBOARD</span><span class="overview-symbol" aria-hidden="true">&#10022;</span></div>
+      <h2 id="overview-title">Pause before you search.</h2>
+      <p id="protection-summary">Checking your review settings...</p>
+      <div class="overview-foot"><span class="overview-dot" aria-hidden="true"></span> Settings status, not a guarantee of protection</div>
+    </section>
+
+    <section class="start" aria-labelledby="start-title">
+      <div class="section-heading"><h2 id="start-title">Getting started</h2><span>01 / 02</span></div>
+      <ol class="steps">
+        <li><span class="step-number">1</span><span>On a supported search page, enter a health-related search.</span></li>
+        <li><span class="step-number">2</span><span>If detected, review and edit the suggestion before choosing where to search.</span></li>
+      </ol>
+      <p class="start-note">Reload already-open search pages after installing or updating. Detection may miss searches. Supported: selected Google domains, Bing, DuckDuckGo, Yahoo Search, Ecosia and Startpage.</p>
+    </section>
+
+    <section class="search-entry" aria-labelledby="private-search-title">
+      <div><h2 id="private-search-title">Private search</h2><p id="private-search-description">Prepare and review a query before sending it to a provider.</p></div>
+      <a id="private-search-link" href="private-search.html" target="_blank" rel="noopener" aria-describedby="private-search-description">Open <span aria-hidden="true">&#8599;</span></a>
+    </section>
+
+    <section class="settings" aria-labelledby="settings-title">
+      <div class="section-heading"><div><span class="section-kicker">MAKE IT YOURS</span><h2 id="settings-title">Privacy controls</h2></div><span>ON THIS DEVICE</span></div>
+      <div class="setting main-setting">
+        <div class="setting-copy">
+          <label class="setting-title" for="enabled">Review prompts</label>
+          <p id="enabled-description">On, detected health searches on supported pages can open a review prompt. Off skips prompts and pauses Ollama, cover traffic and replacement. Private search's manual rewrite still works.</p>
+        </div>
+        <label class="switch"><input id="enabled" type="checkbox" aria-describedby="enabled-description" disabled><span class="switch-track" aria-hidden="true"></span></label>
+      </div>
+      <div class="divider"></div>
+      <div class="setting">
+        <div class="setting-copy">
+          <label class="setting-title" for="cover-traffic">Cover traffic <span class="optional">OPT-IN</span></label>
+          <p id="cover-description">On a reviewed or private safer search, send 2-5 unrelated requests to Brave. Brave can see your IP; requests may fail or make you more conspicuous.</p>
+        </div>
+        <label class="switch"><input id="cover-traffic" type="checkbox" aria-describedby="cover-description" disabled><span class="switch-track" aria-hidden="true"></span></label>
+      </div>
+      <div class="slider-setting">
+        <div class="setting-heading"><label class="setting-title" for="noise-probability">Synthetic replacement</label><output id="noise-value" for="noise-probability">0%</output></div>
+        <p id="noise-description">Chance of replacing a reviewed or private safer search with an unrelated one. This changes your results; 0% keeps your query.</p>
+        <input id="noise-probability" type="range" min="0" max="40" step="1" value="0" aria-describedby="noise-description" disabled>
+        <div class="range-labels" aria-hidden="true"><span>0% &middot; OFF</span><span>40% MAX</span></div>
+      </div>
+      <p class="setting-note">These options do not apply when you choose to search the original query.</p>
+      <div class="divider"></div>
+      <div class="model-setting">
+        <label class="setting-title" for="ollama-model">Local Ollama model <span class="optional">OPTIONAL</span></label>
+        <p id="model-description">Used only when you request an Ollama rewrite in the review prompt or private search. Ollama must be running locally; review its output and configuration.</p>
+        <input id="ollama-model" type="text" value="llama3.2" maxlength="128" spellcheck="false" autocomplete="off" aria-describedby="model-description model-hint" disabled>
+        <p id="model-hint" class="field-hint">Use a trusted local model, for example llama3.2.</p>
+      </div>
+    </section>
+
+    <details class="notice">
+      <summary>What this cannot protect <span aria-hidden="true">+</span></summary>
+      <div class="notice-content">
+        <p>Detection and rewrites can miss sensitive details. Search suggestions may be sent as you type, before a prompt appears. Address-bar searches, unsupported sites and other search paths can bypass it.</p>
+        <p>Your chosen provider still receives the submitted query and may associate it with your IP, account or history. Cover traffic and replacement are not formal differential privacy and do not guarantee anonymity.</p>
+        <p>The extension does not store queries or search history. Ollama and its logs are outside its control; check whether your configuration forwards requests.</p>
+      </div>
+    </details>
+    <footer><span class="footer-dot" aria-hidden="true"></span><span id="save-status" role="status" aria-live="polite">Loading settings...</span></footer>
+  </main>
+</body>
+</html>

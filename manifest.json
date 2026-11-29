@@ -1,0 +1,37 @@
+{
+  "manifest_version": 3,
+  "name": "Health Query Guardian",
+  "version": "1.0.0",
+  "description": "Review and generalize health searches before submitting them on supported search pages.",
+  "icons": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png", "128": "icons/icon128.png" },
+  "permissions": ["storage"],
+  "host_permissions": ["http://localhost:11434/*", "https://search.brave.com/*"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Health Query Guardian", "default_popup": "popup.html", "default_icon": { "16": "icons/icon16.png", "32": "icons/icon32.png", "48": "icons/icon48.png" } },
+  "content_scripts": [{
+    "matches": [
+      "*://google.com/*", "*://www.google.com/*",
+      "*://google.co.uk/*", "*://www.google.co.uk/*",
+      "*://google.ca/*", "*://www.google.ca/*",
+      "*://google.com.au/*", "*://www.google.com.au/*",
+      "*://google.co.in/*", "*://www.google.co.in/*",
+      "*://bing.com/*", "*://www.bing.com/*",
+      "*://duckduckgo.com/*", "*://www.duckduckgo.com/*",
+      "*://search.yahoo.com/*",
+      "*://ecosia.org/*", "*://www.ecosia.org/*",
+      "*://startpage.com/*", "*://www.startpage.com/*"
+    ],
+    "js": ["detector.js", "rewriter.js", "content.js"],
+    "run_at": "document_start"
+  }],
+  "web_accessible_resources": [{
+    "resources": ["modal.css"],
+    "matches": [
+      "*://google.com/*", "*://www.google.com/*", "*://google.co.uk/*", "*://www.google.co.uk/*",
+      "*://google.ca/*", "*://www.google.ca/*", "*://google.com.au/*", "*://www.google.com.au/*",
+      "*://google.co.in/*", "*://www.google.co.in/*", "*://bing.com/*", "*://www.bing.com/*",
+      "*://duckduckgo.com/*", "*://www.duckduckgo.com/*", "*://search.yahoo.com/*",
+      "*://ecosia.org/*", "*://www.ecosia.org/*", "*://startpage.com/*", "*://www.startpage.com/*"
+    ]
+  }]
+}
